@@ -115,6 +115,12 @@ document.addEventListener('click',e=>{
 });
 document.addEventListener('change',e=>{if(e.target.id==='mapDistrict'){district=e.target.value;render();}if(e.target.id==='routeDistrict'){district=e.target.value;route=[];}});
 document.addEventListener('input',e=>{if(!['search','districtFilter','categoryFilter','statusFilter'].includes(e.target.id))return;const q=($('#search')?.value||'').toLowerCase();const d=$('#districtFilter')?.value||'';const c=$('#categoryFilter')?.value||'';const s=$('#statusFilter')?.value||'';const filtered=places.filter(p=>(!q||`${p.name} ${p.description}`.toLowerCase().includes(q))&&(!d||p.district===d)&&(!c||p.category===c)&&(!s||p.status===s));$('#placesGrid').innerHTML=filtered.map(card).join('')||'<div class="empty">No hay resultados con esos filtros.</div>';});
-await loadPlaces();
-render();
+loadPlaces()
+  .then(() => {
+    render();
+  })
+  .catch((error) => {
+    console.error("Error al cargar los lugares:", error);
+    render();
+  });
 if ('serviceWorker' in navigator && import.meta.env.PROD) navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('Service worker no disponible:',err));
