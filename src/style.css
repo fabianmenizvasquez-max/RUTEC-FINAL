@@ -15,3 +15,32 @@
 @media(max-width:540px){#rutec-map{min-height:48vh}.map-frame{min-height:48vh}.connection{display:none}}
 .rutec-marker-wrap{background:transparent;border:0}
 .rutec-marker{display:block;width:16px;height:16px;border-radius:50%;background:#b86b43;border:3px solid #fff;box-shadow:0 2px 8px #173d4b66}
+
+/* Corrección de visualización del mapa RUTEC */
+.map-frame {
+  height: min(calc(100vh - 126px), 760px);
+  min-height: 600px;
+}
+
+#rutec-map {
+  height: 100%;
+  min-height: 0;
+}
+
+@media (max-width: 850px) {
+  .map-frame {
+    height: 55vh;
+    min-height: 320px;
+  }
+
+  #rutec-map {
+    min-height: 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .map-frame {
+    height: 48vh;
+    min-height: 300px;
+  }
+}
