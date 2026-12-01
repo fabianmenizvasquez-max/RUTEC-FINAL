@@ -44,3 +44,34 @@
     min-height: 300px;
   }
 }
+.route-map {
+  width: 100%;
+  height: 300px;
+  min-height: 300px;
+  margin: 14px 0 8px;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #e9e7dd;
+  z-index: 0;
+}
+
+.route-map-note {
+  font-size: 11px;
+  color: #738184;
+  margin: 6px 0 14px;
+}
+
+.route-number {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: #fff;
+  background: #17465b;
+  border: 3px solid #fff;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px #173d4b66;
+}
