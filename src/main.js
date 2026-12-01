@@ -54,9 +54,6 @@ async function loadPlaces() {
   } catch (e) {
     console.warn('RUTEC continúa con el directorio local. Supabase no respondió:', e.message);
   }
-}
-
-
 function resultsHtml(routes) {
   return `<div class="results">
     <div class="page-heading">
